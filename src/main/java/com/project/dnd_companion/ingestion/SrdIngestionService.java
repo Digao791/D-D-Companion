@@ -36,6 +36,10 @@ public class SrdIngestionService {
 
         List<Document> chunks = chunker.split(documents);
 
+        if (chunks.isEmpty()) {
+            throw new IllegalStateException("The SRD produced no chunks; check app.ingestion.srd-path");
+        }
+
         vectorStore.add(chunks);
         vectorStore.save(new File(properties.indexPath()));
         return chunks.size();
