@@ -6,6 +6,12 @@ spring:
     web-application-type: none
 
   ai:
+    model:
+      embedding: transformers
+    embedding:
+      transformer:
+        cache:
+          directory: .cache/models
     openai:
       base-url: https://api.groq.com/openai/v1
       api-key: ${GROQ_API_KEY}
@@ -15,3 +21,4 @@ spring:
 app:
   ingestion:
     srd-path: data/SRD_CC_v5.2.1.pdf
+    index-path: data/srd-index.json
