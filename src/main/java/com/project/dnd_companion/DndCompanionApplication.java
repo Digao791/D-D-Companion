@@ -9,6 +9,8 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.context.properties.ConfigurationPropertiesScan;
 import org.springframework.context.annotation.Bean;
+
+import com.project.dnd_companion.ingestion.SrdChunker;
 import com.project.dnd_companion.ingestion.SrdDocumentReader;
 
 @SpringBootApplication
@@ -20,11 +22,23 @@ public class DndCompanionApplication {
 	}
 
 	@Bean
-	CommandLineRunner readerSmokeTest(SrdDocumentReader reader)
+	CommandLineRunner readerSmokeTest(SrdDocumentReader reader, SrdChunker chunker)
 	{
 		return args -> {
-			List<Document> documents = reader.read();
-			System.out.println("Documents:" + documents.size());
+			 List<Document> documents = chunker.split(reader.read());
+			 documents.stream().mapToInt(
+				d -> d.getText().length()
+			 ).summaryStatistics();
+
+			 System.out.println(documents.get(20));
+			};
+
+			
+	}
+
+	private void printDoc(List<Document> documents){
+
+		System.out.println("Documents:" + documents.size());
 			documents.stream().skip(4).limit(5).forEach(
 				doc -> System.out.printf("p.%s %s | %s%n",
 						doc.getMetadata().get("page_number"),
@@ -43,7 +57,6 @@ public class DndCompanionApplication {
 					.ifPresent(doc -> System.out.printf("Largest: %s (%d chars)%n",
 						doc.getMetadata().get("section"), doc.getText().length()
 					));
-		};
 	}
 
 	private static String preview(String text){
