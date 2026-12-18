@@ -11,10 +11,13 @@ import org.springframework.stereotype.Component;
 import com.project.dnd_companion.search.SrdSearchService;
 
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 
+@Slf4j
 @Component
 @RequiredArgsConstructor
 public class RulesBookTools {
+    
     
     static final String NO_RESULTS = "NO_RESULTS";
 
@@ -28,6 +31,7 @@ public class RulesBookTools {
         @ToolParam(description = "A short search query in English, e.g. 'grappled condition' or 'cure wounds'" )
             String query){
 
+        log.info("searchRulesBook called with query: {}", query);
         List<Document> results = search.search(query);
         if (results.isEmpty()) {
             return NO_RESULTS;

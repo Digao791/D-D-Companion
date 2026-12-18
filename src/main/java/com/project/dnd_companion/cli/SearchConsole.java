@@ -5,6 +5,7 @@ import java.util.Scanner;
 
 import org.springframework.ai.document.Document;
 import org.springframework.boot.CommandLineRunner;
+import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Component;
 
 import com.project.dnd_companion.ingestion.SrdIngestionService;
@@ -13,6 +14,7 @@ import com.project.dnd_companion.search.SrdSearchService;
 import lombok.RequiredArgsConstructor;
 
 @Component
+@Profile("search")
 @RequiredArgsConstructor
 public class SearchConsole implements CommandLineRunner {
     

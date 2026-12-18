@@ -17,8 +17,13 @@ spring:
       api-key: ${GROQ_API_KEY}
       chat:
         model: openai/gpt-oss-120b
+        replay-reasoning-content: false
 
 app:
   ingestion:
     srd-path: data/SRD_CC_v5.2.1.pdf
     index-path: data/srd-index.json
+
+logging:
+  level:
+    ai.djl: WARN
