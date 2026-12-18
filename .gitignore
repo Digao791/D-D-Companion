@@ -1,0 +1,4 @@
+target/
+/data/*.pdf
+!/data/SRD*.pdf
+.env

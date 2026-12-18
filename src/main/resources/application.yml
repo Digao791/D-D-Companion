@@ -1,0 +1,13 @@
+spring:
+  application:
+    name: dnd-companion
+
+  main:
+    web-application-type: none
+
+  ai:
+    openai:
+      base-url: https://api.groq.com/openai/v1
+      api-key: ${GROQ_API_KEY}
+      chat:
+        model: openai/gpt-oss-120b
