@@ -11,3 +11,7 @@ spring:
       api-key: ${GROQ_API_KEY}
       chat:
         model: openai/gpt-oss-120b
+
+app:
+  ingestion:
+    srd-path: data/SRD_CC_v5.2.1.pdf
