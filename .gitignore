@@ -1,6 +1,8 @@
 ### DATA ###
 /data/*.pdf
+/data/srd-index.json
 !/data/SRD*.pdf
+.cache/
 
 ### ENV ###
 .env
