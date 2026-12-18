@@ -25,4 +25,4 @@ jobs:
     with:
       mode : ${{ github.event.inputs.mode || 'incremental' }}
     secrets:
-      COPILOT_GITHUB_TOKEN: $ {{ secrets.COPILOT_GITHUB_TOKEN }}
+      COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_GITHUB_TOKEN }}
